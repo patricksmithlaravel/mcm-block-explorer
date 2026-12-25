@@ -40,5 +40,5 @@ Then open <http://localhost:8000>. The data comes from `https://api.mochimo.org`
 ## Known limits
 
 - **Old blocks:** the public nodes keep blocks from #657,152 (February 2025) on, with a gap in August and September 2025.
-- **All transactions:** the node can't list the newest transactions of the whole chain, only those of one address. The home page shows the ones in the latest 16 blocks.
+- **All transactions:** the node can't list the newest transactions of the whole chain, only those of one address. Open a block to see the ones in it.
 - **Link previews:** every link previews the same way, because pages are addressed after the `#`, which servers never see.
