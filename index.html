@@ -6,6 +6,14 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#1D2A2E">
 <title>Mochimo Explorer</title>
+<meta name="description" content="Look up Mochimo blocks, transactions and addresses, staking figures and the rich list.">
+<link rel="canonical" href="https://www.mcmbx.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mcmbx.com/">
+<meta property="og:title" content="Mochimo Explorer">
+<meta property="og:description" content="Look up Mochimo blocks, transactions and addresses, staking figures and the rich list.">
+<meta property="og:image" content="https://www.mcmbx.com/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22#1D2A2E%22/%3E%3Cpath fill=%22#15DC96%22 transform=%22translate(10.00 10.56) scale(0.2447)%22 d=%22M89.9 166.7C65.7 166.7 43.9 156.4 29 140.1L150.8 140.1C135.9 156.4 114.1 166.7 89.9 166.7M83.1 8.8L70.9 34.4L46.1 34.4C39.1 34.4 33.3 40.2 33.3 47.2L33.3 131.6L22.2 131.6C13.6 119 8.5 103.9 8.5 87.6C8.5 46.2 41.4 12.1 83.1 8.8M110.4 42.9L133.6 42.9C136 42.9 138 44.8 138 47.2L138 131.6L110.4 131.6ZM77.8 42.9L101.9 42.9L101.9 131.6L77.8 131.6ZM41.8 131.6L41.8 47.2C41.8 44.8 43.8 42.9 46.1 42.9L69.4 42.9L69.4 131.6ZM171.3 87.6C171.3 103.9 166.2 119 157.5 131.6L146.4 131.6L146.4 47.2C146.4 40.2 140.7 34.4 133.6 34.4L80.3 34.4L92.5 8.5C136.2 9.9 171.3 44.8 171.3 87.6M153.4 25.6C136.4 9.1 113.9 0 89.9 0C65.9 0 43.3 9.1 26.4 25.6C9.4 42.2 0 64.2 0 87.6C0 111 9.4 133.1 26.4 149.6C43.3 166.1 65.9 175.2 89.9 175.2C113.9 175.2 136.4 166.1 153.4 149.6C170.4 133.1 179.8 111 179.8 87.6C179.8 64.2 170.4 42.2 153.4 25.6%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +74,12 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .logo .mark{fill:var(--mint)}
 .logo .word{fill:currentColor}
 .product{font:600 10.5px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-left:12px;border-left:1px solid var(--line-strong);line-height:18px}
+.links{display:flex;gap:4px}
+.links a{padding:6px 9px;border-radius:8px;font:600 12px var(--display);color:var(--muted);white-space:nowrap}
+.links a:hover,.links a[aria-current]{color:var(--link)}
+.links a[aria-current]{background:var(--accent-soft)}
+a.link{color:var(--link)}
+.sechead small a{color:var(--link)}
 form.search{flex:1;max-width:440px;margin-left:auto;position:relative}
 form.search input{width:100%;height:36px;padding:0 34px 0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
 form.search input::placeholder{color:var(--faint)}
@@ -94,13 +108,19 @@ h2{font:600 11.5px var(--display);letter-spacing:.12em;text-transform:uppercase;
 .stat{padding:15px 18px;border-left:1px solid var(--line);min-width:0}
 .stat:first-child{border-left:0}
 .stat label{display:block;font:600 10px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.stat b{font:600 21px var(--display);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
+.stat b{white-space:nowrap;font:600 21px var(--display);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.stats.two{grid-template-columns:repeat(2,1fr)}
+[hidden]{display:none!important}
+.only-xs{display:none}
+.nowrap{white-space:nowrap}
 .stat .row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
 .spark{display:block;color:var(--mint)}
 
 /* layout */
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px}
 .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.card:has(> table){overflow-x:auto}
 
 /* tables */
 table{width:100%;border-collapse:collapse}
@@ -109,7 +129,7 @@ td{padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap;verti
 tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--hover)}
 .r{text-align:right}
-td.haiku{max-width:0;width:40%;overflow:hidden;text-overflow:ellipsis;font:italic 300 12.5px var(--sans);color:var(--faint)}
+td.haiku{max-width:0;width:60%;overflow:hidden;text-overflow:ellipsis;font:italic 300 12.5px var(--sans);color:var(--faint)}
 tr.new{animation:flash 2.4s ease-out}
 @keyframes flash{from{background:var(--flash)}to{background:transparent}}
 .tag{display:inline-block;font:600 9px/16px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:0 6px;border-radius:3px 6px 3px 3px;border:1px solid var(--line-strong);color:var(--muted);margin-left:8px;vertical-align:2px}
@@ -133,13 +153,13 @@ tr.new{animation:flash 2.4s ease-out}
 .pagehead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;flex-wrap:wrap}
 .crumb{font:600 10.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .crumb a:hover{color:var(--link)}
-.nav{display:flex;gap:6px}
+.pagehead .nav{display:flex;gap:6px}
 .btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text);font:600 12px var(--display);font-feature-settings:"tnum" 1;cursor:pointer}
 .btn:hover{border-color:var(--mint);color:var(--link)}
 .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
 .btn.primary{background:var(--mint);border-color:var(--mint);color:var(--slate);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 .btn.primary:hover{background:var(--mint-deep);border-color:var(--mint-deep);color:var(--slate)}
-.sub-h{color:var(--muted);margin:0 0 24px}
+.sub-h{overflow-wrap:anywhere;color:var(--muted);margin:0 0 24px}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px;margin-bottom:34px}
 dl.kv{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0}
 dl.kv dt,dl.kv dd{padding:10px 14px;border-bottom:1px solid var(--line);margin:0;min-width:0}
@@ -151,7 +171,7 @@ aside.poem p{font:italic 300 18px/1.65 var(--sans);margin:0 0 14px;white-space:p
 aside.poem small{color:var(--faint);font-size:12px;display:block}
 .copy{border:0;background:none;color:var(--faint);cursor:pointer;padding:0 4px;font:600 9.5px var(--display);letter-spacing:.1em;text-transform:uppercase}
 .copy:hover{color:var(--link)}
-.big{font:600 30px var(--display);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
+.big{overflow-wrap:anywhere;font:600 30px var(--display);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
 .note-inline{font:400 12px/1.5 var(--sans);letter-spacing:0;color:var(--faint);margin-top:4px}
 .note{font-size:12.5px;color:var(--muted);padding:12px 14px;border-top:1px solid var(--line);background:var(--hover)}
 .skel{display:inline-block;height:10px;width:70%;border-radius:4px;background:var(--line);animation:pulse 1.4s ease-in-out infinite}
@@ -165,22 +185,37 @@ footer a:hover{color:var(--link)}
 
 @media (max-width:860px){
   .cols,.detail{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats,.stats.four{grid-template-columns:repeat(2,1fr)}
+  .bar{flex-wrap:wrap;height:auto;padding-top:11px;padding-bottom:9px;row-gap:8px}
+  .links{order:9;width:100%;margin:0 -9px}
   .stat{border-left:0;border-top:1px solid var(--line)}
   .stat:nth-child(-n+2){border-top:0}
   .stat:nth-child(even){border-left:1px solid var(--line)}
-  .stat:last-child{grid-column:1/-1;border-left:0}
+  .stat:last-child:nth-child(odd){grid-column:1/-1;border-left:0}
   .hide-sm{display:none}
   dl.kv{grid-template-columns:110px minmax(0,1fr)}
   .product{display:none}
 }
+@media (max-width:690px){.hide-xs{display:none}.only-xs{display:inline}}
 @media (max-width:560px){
-  .wrap{padding:0 16px}
+  .wrap{padding-left:16px;padding-right:16px}
   .head, form.search kbd{display:none}
   .bar{gap:12px}
   .logo{height:18px}
-  th,td{padding:9px 10px}
-  .hide-xs{display:none}
+  th,td{padding:9px 6px} th:first-child,td:first-child{padding-left:12px} th:last-child,td:last-child{padding-right:12px}
+  td .amt{font-size:12.5px}
+  #rich .dec{display:none}
+  .hide-xs + .tag{margin-left:4px}
+  .stats.two{grid-template-columns:1fr}
+  .stats.two .stat{border-left:0}
+  .stats.two .stat+.stat{border-top:1px solid var(--line)}
+  .big{font-size:23px}
+}
+@media (max-width:365px){
+  .stat{padding:13px 12px} .stat b,.stat .unit{white-space:normal} #s-spark{display:none}
+  th{letter-spacing:.04em} th .unit{display:none}
+  th,td{padding:9px 4px} th:first-child,td:first-child{padding-left:10px} th:last-child,td:last-child{padding-right:10px}
+  td .amt{font-size:12px} td .dec{font-size:9.5px} td .tag{padding:0 4px;letter-spacing:.04em} td a.mono{font-size:11.5px} #rich .tag{display:table;margin:3px 0 0}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -192,6 +227,7 @@ footer a:hover{color:var(--link)}
       <svg class="logo" viewBox="0 0 781.8 175.2" aria-hidden="true" focusable="false"><path class="mark" d="M89.9 166.7C65.7 166.7 43.9 156.4 29 140.1L150.8 140.1C135.9 156.4 114.1 166.7 89.9 166.7M83.1 8.8L70.9 34.4L46.1 34.4C39.1 34.4 33.3 40.2 33.3 47.2L33.3 131.6L22.2 131.6C13.6 119 8.5 103.9 8.5 87.6C8.5 46.2 41.4 12.1 83.1 8.8M110.4 42.9L133.6 42.9C136 42.9 138 44.8 138 47.2L138 131.6L110.4 131.6ZM77.8 42.9L101.9 42.9L101.9 131.6L77.8 131.6ZM41.8 131.6L41.8 47.2C41.8 44.8 43.8 42.9 46.1 42.9L69.4 42.9L69.4 131.6ZM171.3 87.6C171.3 103.9 166.2 119 157.5 131.6L146.4 131.6L146.4 47.2C146.4 40.2 140.7 34.4 133.6 34.4L80.3 34.4L92.5 8.5C136.2 9.9 171.3 44.8 171.3 87.6M153.4 25.6C136.4 9.1 113.9 0 89.9 0C65.9 0 43.3 9.1 26.4 25.6C9.4 42.2 0 64.2 0 87.6C0 111 9.4 133.1 26.4 149.6C43.3 166.1 65.9 175.2 89.9 175.2C113.9 175.2 136.4 166.1 153.4 149.6C170.4 133.1 179.8 111 179.8 87.6C179.8 64.2 170.4 42.2 153.4 25.6"/><path class="word" d="M301.4 37.8L301.4 118.5L290.9 118.5L290.9 58.4L288.7 64.4L264 118.5L255.6 118.5L231 64.4L228.9 58.4L228.9 118.5L218.4 118.5L218.4 37.8L229.9 37.8L257.6 97.1L259.8 102.3L262.1 97.1L289.9 37.8ZM333.7 55.2C328.1 61.2 325.3 68.8 325.3 78C325.3 87.4 328.1 95 333.7 101.1C339.4 107.2 346.8 110.2 355.6 110.2C364.5 110.2 371.7 107.2 377.3 101.1C383 95 385.9 87.4 385.9 78C385.9 68.8 383 61.2 377.3 55.2C371.7 49.1 364.5 46.1 355.6 46.1C346.8 46.1 339.4 49.1 333.7 55.2M385.2 48.2C392.9 56.1 396.8 66 396.8 78C396.8 90.2 392.9 100.2 385.2 108.2C377.4 116.1 367.5 120 355.6 120C343.6 120 333.7 116.1 326 108.2C318.3 100.2 314.3 90.2 314.3 78C314.3 66 318.3 56.1 326 48.2C333.7 40.2 343.6 36.3 355.6 36.3C367.5 36.3 377.4 40.2 385.2 48.2M482.3 61.8L470.7 61.8C466.8 51.3 458.8 46.1 446.4 46.1C438 46.1 431 49.1 425.5 55.2C420.1 61.2 417.5 68.8 417.5 78.2C417.5 87.4 420.1 95 425.5 101.1C431 107.2 438 110.2 446.5 110.2C459.3 110.2 467.8 103.9 471.1 94.2L482.4 94.2C477.8 110.7 465.3 120 446.5 120C434.9 120 425.2 116.1 417.7 108.2C410.2 100.2 406.5 90.3 406.5 78.2C406.5 66 410.2 56.1 417.7 48.2C425.2 40.2 434.8 36.3 446.4 36.3C465 36.3 477.7 45.7 482.3 61.8M558 37.8L558 118.5L547.5 118.5L547.5 81.7L504.8 81.7L504.8 118.5L494.3 118.5L494.3 37.8L504.8 37.8L504.8 71.8L547.5 71.8L547.5 37.8ZM585.9 118.5L575.4 118.5L575.4 37.8L585.9 37.8ZM686.4 37.8L686.4 118.5L675.9 118.5L675.9 58.4L673.7 64.4L649 118.5L640.6 118.5L616 64.4L613.8 58.4L613.8 118.5L603.3 118.5L603.3 37.8L614.9 37.8L642.5 97.1L644.7 102.3L647 97.1L674.8 37.8ZM718.7 55.2C713 61.2 710.3 68.8 710.3 78C710.3 87.4 713 95 718.7 101.1C724.3 107.2 731.7 110.2 740.6 110.2C749.5 110.2 756.6 107.2 762.3 101.1C767.9 95 770.8 87.4 770.8 78C770.8 68.8 767.9 61.2 762.3 55.2C756.6 49.1 749.5 46.1 740.6 46.1C731.7 46.1 724.3 49.1 718.7 55.2M770.1 48.2C777.9 56.1 781.8 66 781.8 78C781.8 90.2 777.9 100.2 770.1 108.2C762.4 116.1 752.5 120 740.6 120C728.6 120 718.7 116.1 711 108.2C703.2 100.2 699.3 90.2 699.3 78C699.3 66 703.2 56.1 711 48.2C718.7 40.2 728.6 36.3 740.6 36.3C752.5 36.3 762.4 40.2 770.1 48.2"/></svg>
       <span class="product">Explorer</span>
     </a>
+    <nav class="links" aria-label="Pages"><a href="#/staking">Staking</a><a href="#/richlist">Rich list</a></nav>
     <form class="search" role="search">
       <input id="q" name="q" autocomplete="off" spellcheck="false" placeholder="Block, tx hash, or address" aria-label="Search">
       <kbd>/</kbd>
@@ -203,7 +239,7 @@ footer a:hover{color:var(--link)}
   </div>
 </header>
 <main class="wrap" id="app"></main>
-<footer><div class="wrap"><svg class="logo" viewBox="0 0 781.8 175.2" aria-hidden="true" focusable="false"><path class="mark" d="M89.9 166.7C65.7 166.7 43.9 156.4 29 140.1L150.8 140.1C135.9 156.4 114.1 166.7 89.9 166.7M83.1 8.8L70.9 34.4L46.1 34.4C39.1 34.4 33.3 40.2 33.3 47.2L33.3 131.6L22.2 131.6C13.6 119 8.5 103.9 8.5 87.6C8.5 46.2 41.4 12.1 83.1 8.8M110.4 42.9L133.6 42.9C136 42.9 138 44.8 138 47.2L138 131.6L110.4 131.6ZM77.8 42.9L101.9 42.9L101.9 131.6L77.8 131.6ZM41.8 131.6L41.8 47.2C41.8 44.8 43.8 42.9 46.1 42.9L69.4 42.9L69.4 131.6ZM171.3 87.6C171.3 103.9 166.2 119 157.5 131.6L146.4 131.6L146.4 47.2C146.4 40.2 140.7 34.4 133.6 34.4L80.3 34.4L92.5 8.5C136.2 9.9 171.3 44.8 171.3 87.6M153.4 25.6C136.4 9.1 113.9 0 89.9 0C65.9 0 43.3 9.1 26.4 25.6C9.4 42.2 0 64.2 0 87.6C0 111 9.4 133.1 26.4 149.6C43.3 166.1 65.9 175.2 89.9 175.2C113.9 175.2 136.4 166.1 153.4 149.6C170.4 133.1 179.8 111 179.8 87.6C179.8 64.2 170.4 42.2 153.4 25.6"/><path class="word" d="M301.4 37.8L301.4 118.5L290.9 118.5L290.9 58.4L288.7 64.4L264 118.5L255.6 118.5L231 64.4L228.9 58.4L228.9 118.5L218.4 118.5L218.4 37.8L229.9 37.8L257.6 97.1L259.8 102.3L262.1 97.1L289.9 37.8ZM333.7 55.2C328.1 61.2 325.3 68.8 325.3 78C325.3 87.4 328.1 95 333.7 101.1C339.4 107.2 346.8 110.2 355.6 110.2C364.5 110.2 371.7 107.2 377.3 101.1C383 95 385.9 87.4 385.9 78C385.9 68.8 383 61.2 377.3 55.2C371.7 49.1 364.5 46.1 355.6 46.1C346.8 46.1 339.4 49.1 333.7 55.2M385.2 48.2C392.9 56.1 396.8 66 396.8 78C396.8 90.2 392.9 100.2 385.2 108.2C377.4 116.1 367.5 120 355.6 120C343.6 120 333.7 116.1 326 108.2C318.3 100.2 314.3 90.2 314.3 78C314.3 66 318.3 56.1 326 48.2C333.7 40.2 343.6 36.3 355.6 36.3C367.5 36.3 377.4 40.2 385.2 48.2M482.3 61.8L470.7 61.8C466.8 51.3 458.8 46.1 446.4 46.1C438 46.1 431 49.1 425.5 55.2C420.1 61.2 417.5 68.8 417.5 78.2C417.5 87.4 420.1 95 425.5 101.1C431 107.2 438 110.2 446.5 110.2C459.3 110.2 467.8 103.9 471.1 94.2L482.4 94.2C477.8 110.7 465.3 120 446.5 120C434.9 120 425.2 116.1 417.7 108.2C410.2 100.2 406.5 90.3 406.5 78.2C406.5 66 410.2 56.1 417.7 48.2C425.2 40.2 434.8 36.3 446.4 36.3C465 36.3 477.7 45.7 482.3 61.8M558 37.8L558 118.5L547.5 118.5L547.5 81.7L504.8 81.7L504.8 118.5L494.3 118.5L494.3 37.8L504.8 37.8L504.8 71.8L547.5 71.8L547.5 37.8ZM585.9 118.5L575.4 118.5L575.4 37.8L585.9 37.8ZM686.4 37.8L686.4 118.5L675.9 118.5L675.9 58.4L673.7 64.4L649 118.5L640.6 118.5L616 64.4L613.8 58.4L613.8 118.5L603.3 118.5L603.3 37.8L614.9 37.8L642.5 97.1L644.7 102.3L647 97.1L674.8 37.8ZM718.7 55.2C713 61.2 710.3 68.8 710.3 78C710.3 87.4 713 95 718.7 101.1C724.3 107.2 731.7 110.2 740.6 110.2C749.5 110.2 756.6 107.2 762.3 101.1C767.9 95 770.8 87.4 770.8 78C770.8 68.8 767.9 61.2 762.3 55.2C756.6 49.1 749.5 46.1 740.6 46.1C731.7 46.1 724.3 49.1 718.7 55.2M770.1 48.2C777.9 56.1 781.8 66 781.8 78C781.8 90.2 777.9 100.2 770.1 108.2C762.4 116.1 752.5 120 740.6 120C728.6 120 718.7 116.1 711 108.2C703.2 100.2 699.3 90.2 699.3 78C699.3 66 703.2 56.1 711 48.2C718.7 40.2 728.6 36.3 740.6 36.3C752.5 36.3 762.4 40.2 770.1 48.2"/></svg><span>Explorer prototype · data from the public Mochimo Rosetta API</span><a href="https://mochimo.org" rel="noopener">mochimo.org ↗</a></div></footer>
+<footer><div class="wrap"><svg class="logo" viewBox="0 0 781.8 175.2" aria-hidden="true" focusable="false"><path class="mark" d="M89.9 166.7C65.7 166.7 43.9 156.4 29 140.1L150.8 140.1C135.9 156.4 114.1 166.7 89.9 166.7M83.1 8.8L70.9 34.4L46.1 34.4C39.1 34.4 33.3 40.2 33.3 47.2L33.3 131.6L22.2 131.6C13.6 119 8.5 103.9 8.5 87.6C8.5 46.2 41.4 12.1 83.1 8.8M110.4 42.9L133.6 42.9C136 42.9 138 44.8 138 47.2L138 131.6L110.4 131.6ZM77.8 42.9L101.9 42.9L101.9 131.6L77.8 131.6ZM41.8 131.6L41.8 47.2C41.8 44.8 43.8 42.9 46.1 42.9L69.4 42.9L69.4 131.6ZM171.3 87.6C171.3 103.9 166.2 119 157.5 131.6L146.4 131.6L146.4 47.2C146.4 40.2 140.7 34.4 133.6 34.4L80.3 34.4L92.5 8.5C136.2 9.9 171.3 44.8 171.3 87.6M153.4 25.6C136.4 9.1 113.9 0 89.9 0C65.9 0 43.3 9.1 26.4 25.6C9.4 42.2 0 64.2 0 87.6C0 111 9.4 133.1 26.4 149.6C43.3 166.1 65.9 175.2 89.9 175.2C113.9 175.2 136.4 166.1 153.4 149.6C170.4 133.1 179.8 111 179.8 87.6C179.8 64.2 170.4 42.2 153.4 25.6"/><path class="word" d="M301.4 37.8L301.4 118.5L290.9 118.5L290.9 58.4L288.7 64.4L264 118.5L255.6 118.5L231 64.4L228.9 58.4L228.9 118.5L218.4 118.5L218.4 37.8L229.9 37.8L257.6 97.1L259.8 102.3L262.1 97.1L289.9 37.8ZM333.7 55.2C328.1 61.2 325.3 68.8 325.3 78C325.3 87.4 328.1 95 333.7 101.1C339.4 107.2 346.8 110.2 355.6 110.2C364.5 110.2 371.7 107.2 377.3 101.1C383 95 385.9 87.4 385.9 78C385.9 68.8 383 61.2 377.3 55.2C371.7 49.1 364.5 46.1 355.6 46.1C346.8 46.1 339.4 49.1 333.7 55.2M385.2 48.2C392.9 56.1 396.8 66 396.8 78C396.8 90.2 392.9 100.2 385.2 108.2C377.4 116.1 367.5 120 355.6 120C343.6 120 333.7 116.1 326 108.2C318.3 100.2 314.3 90.2 314.3 78C314.3 66 318.3 56.1 326 48.2C333.7 40.2 343.6 36.3 355.6 36.3C367.5 36.3 377.4 40.2 385.2 48.2M482.3 61.8L470.7 61.8C466.8 51.3 458.8 46.1 446.4 46.1C438 46.1 431 49.1 425.5 55.2C420.1 61.2 417.5 68.8 417.5 78.2C417.5 87.4 420.1 95 425.5 101.1C431 107.2 438 110.2 446.5 110.2C459.3 110.2 467.8 103.9 471.1 94.2L482.4 94.2C477.8 110.7 465.3 120 446.5 120C434.9 120 425.2 116.1 417.7 108.2C410.2 100.2 406.5 90.3 406.5 78.2C406.5 66 410.2 56.1 417.7 48.2C425.2 40.2 434.8 36.3 446.4 36.3C465 36.3 477.7 45.7 482.3 61.8M558 37.8L558 118.5L547.5 118.5L547.5 81.7L504.8 81.7L504.8 118.5L494.3 118.5L494.3 37.8L504.8 37.8L504.8 71.8L547.5 71.8L547.5 37.8ZM585.9 118.5L575.4 118.5L575.4 37.8L585.9 37.8ZM686.4 37.8L686.4 118.5L675.9 118.5L675.9 58.4L673.7 64.4L649 118.5L640.6 118.5L616 64.4L613.8 58.4L613.8 118.5L603.3 118.5L603.3 37.8L614.9 37.8L642.5 97.1L644.7 102.3L647 97.1L674.8 37.8ZM718.7 55.2C713 61.2 710.3 68.8 710.3 78C710.3 87.4 713 95 718.7 101.1C724.3 107.2 731.7 110.2 740.6 110.2C749.5 110.2 756.6 107.2 762.3 101.1C767.9 95 770.8 87.4 770.8 78C770.8 68.8 767.9 61.2 762.3 55.2C756.6 49.1 749.5 46.1 740.6 46.1C731.7 46.1 724.3 49.1 718.7 55.2M770.1 48.2C777.9 56.1 781.8 66 781.8 78C781.8 90.2 777.9 100.2 770.1 108.2C762.4 116.1 752.5 120 740.6 120C728.6 120 718.7 116.1 711 108.2C703.2 100.2 699.3 90.2 699.3 78C699.3 66 703.2 56.1 711 48.2C718.7 40.2 728.6 36.3 740.6 36.3C752.5 36.3 762.4 40.2 770.1 48.2"/></svg><span>Data from the public Mochimo API</span><a href="https://mochimo.org" rel="noopener">mochimo.org ↗</a></div></footer>
 
 <script>
 "use strict";
@@ -211,15 +247,37 @@ footer a:hover{color:var(--link)}
 const API = "https://api.mochimo.org";
 const NET = { blockchain: "mochimo", network: "mainnet" };
 async function rpc(path, body = {}, signal) {
-  const r = await fetch(API + path, {
-    method: "POST", signal,
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ network_identifier: NET, ...body }),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.code) throw Object.assign(new Error(j.message || r.statusText), { code: j.code });
-  return j;
+  for (let attempt = 0; ; attempt++) {
+    const limit = new AbortController(), timer = setTimeout(() => limit.abort(), 60000), stop = () => limit.abort();
+    signal?.addEventListener("abort", stop);
+    const done = () => { clearTimeout(timer); signal?.removeEventListener("abort", stop); };
+    if (signal?.aborted) stop();
+    let r, j;
+    try {
+      r = await fetch(API + path, {
+        method: "POST", signal: limit.signal,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ network_identifier: NET, ...body }),
+      });
+      if (r.status !== 429) j = await r.json().catch(() => null);
+    } catch (e) {
+      throw limit.signal.aborted && !signal?.aborted ? new Error("it took longer than a minute") : e;
+    } finally { done(); }
+    // The node limits requests per visitor: wait a little and ask again.
+    if (r.status === 429 && attempt < 3) { await sleep(1500 * (attempt + 1)); continue; }
+    if (!r.ok || !j || j.code) throw Object.assign(new Error(j?.message || (r.ok ? "unreadable answer" : r.statusText || `HTTP ${r.status}`)), { code: j?.code });
+    return j;
+  }
 }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- chain facts ---------- */
+const POS_START = 1105920;                                  // first proof-of-stake block, 11 Oct 2026
+const POS_START_MS = 1791739368000;
+const REWARDS_START = 1136385;                              // first block that reports a staking reward
+const FIRST_KEPT = 657152;                                  // the public nodes keep blocks from v3.0 on
+const PSEUDO = "0x1260887b0d3653f8ac255969cb4a607f006cf673"; // got the reward of blocks nobody mined
+
 const blockCache = new Map();
 async function getBlock(id, signal) {
   if (typeof id === "number" && blockCache.has(id)) return blockCache.get(id);
@@ -275,6 +333,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const int = n => Number(n).toLocaleString("en-US");
 const short = (h, a = 6, b = 4) => h.length > a + b + 3 ? h.slice(0, a + 2) + "…" + h.slice(-b) : h;
 function mcm(v, sign = false) {
+  if (v == null) return "–";
   let n = BigInt(v); const neg = n < 0n; if (neg) n = -n;
   const i = n / 1000000000n, f = (n % 1000000000n).toString().padStart(9, "0").replace(/0+$/, "");
   const cls = neg ? " neg" : sign && n > 0n ? " pos" : "";
@@ -289,39 +348,86 @@ function ago(ms) {
 }
 const ageEl = ms => `<span class="num" data-ts="${ms}">${ago(ms)}</span>`;
 const addrLink = (hex, a = 6, b = 4) => { const t = tag58(hex); return `<a class="mono" href="#/address/${t}" title="${t}">${esc(t.length > a + b + 1 ? t.slice(0, a) + "…" + t.slice(-b) : t)}</a>`; };
-const txLink = h => `<a class="mono" href="#/tx/${h}" title="${h}">${short(h, 8, 6)}</a>`;
+const txLink = h => `<a class="mono" href="#/tx/${h}" title="${h}"><span class="hide-xs">${short(h, 8, 6)}</span><span class="only-xs">${h.slice(0, 8)}…</span></a>`;
 const blockLink = i => `<a class="num" href="#/block/${i}">${int(i)}</a>`;
 const copyBtn = v => `<button class="copy" data-copy="${esc(v)}" title="Copy">copy</button>`;
-const isPseudo = b => b.metadata && b.metadata.tx_count === 0 && /^0x0+$/.test(b.metadata.nonce || "") && b.block_identifier.index % 256 !== 0;
-const kind = b => b.block_identifier.index % 256 === 0 ? `<span class="tag acc" title="Every 256th block summarises the ledger so old history can be pruned">neogenesis</span>`
-  : isPseudo(b) ? `<span class="tag" title="Empty block issued when no solution is found in time">pseudo</span>` : "";
+const MCM = v => `${mcm(v)}<span class="unit">MCM</span>`;
+const whole = v => (BigInt(v) / 1000000000n).toLocaleString("en-US");
+const plural = (n, one, many = one + "s") => `${int(n)} ${n === 1 ? one : many}`;
+const stat = (label, value, id = "") => `<div class="stat"><label>${label}</label><b class="num"${id && ` id="${id}"`}>${value}</b></div>`;
+const lockTime = blocks => { const d = blocks * 255 / 256 / 1440; return d < 60 ? `${Math.round(d)} days` : d < 350 ? `${Math.round(d / 30.4)} months` : plural(Math.round(d / 365), "year"); };
 
-/* summarise a Rosetta tx into from / to[] / amount / fee */
-function summarise(tx) {
-  const ops = tx.operations || [];
-  const src = ops.find(o => o.type === "SOURCE_TRANSFER");
-  const dst = ops.filter(o => o.type === "DESTINATION_TRANSFER");
-  const fee = ops.find(o => o.type === "FEE");
-  const rew = ops.find(o => o.type === "REWARD");
-  const sent = dst.reduce((a, o) => a + BigInt(o.amount.value), 0n);
-  return { hash: tx.transaction_identifier.hash, src, dst, fee, rew, sent, status: (src || dst[0] || rew || {}).status, meta: src?.metadata || {} };
+/* neogenesis · pow · pseudo (nobody mined it) · pos · placeholder (the validators missed the slot) */
+function kindOf(b) {
+  const i = b.block_identifier.index, empty = /^0x0+$/.test(b.metadata?.nonce || "") && !b.metadata?.tx_count;
+  if (i % 256 === 0) return "neogenesis";
+  if (i < POS_START) return empty ? "pseudo" : "pow";
+  return empty && i >= 1106060 ? "placeholder" : "pos"; // the first 139 PoS blocks had empty nonces too
 }
+const KIND_TAG = {
+  neogenesis: `<span class="tag acc" title="Every 256th block holds the whole ledger, so old history can be pruned">neogenesis</span>`,
+  pseudo: `<span class="tag" title="Added by the network when nobody mined a block in time">pseudo</span>`,
+  placeholder: `<span class="tag" title="Added by the network when the validators did not finish a block in time">placeholder</span>`,
+};
+const kind = b => KIND_TAG[kindOf(b)] || "";
+
+/* What a transaction did. /block and /search/transactions describe the same one differently: only /search lists the
+   sender's change as a destination, and only /block gives the fee op, the WOTS+ keys and a stake's lock. */
+function summarise(tx) {
+  const ops = (tx.operations || []).filter(o => o.account?.address);
+  const total = list => list.reduce((a, o) => a + BigInt(o.amount.value), 0n);
+  const staking = ops.filter(o => o.type === "STAKE"), unstake = ops.find(o => o.type === "UNSTAKE");
+  const src = ops.find(o => o.type === "SOURCE_TRANSFER") || staking[0] || unstake;
+  const dests = ops.filter(o => o.type === "DESTINATION_TRANSFER");
+  const own = dests.filter(o => o.account.address === src?.account.address);
+  let dst = dests.filter(o => o.account.address !== src?.account.address), sent = total(dst);
+  // An address can pay itself: then the node's own total is more than what the others got.
+  const reported = tx.metadata?.send_total;
+  if (own.length && (reported == null ? !dst.length : BigInt(reported) > sent)) {
+    dst = dst.concat(own); sent = reported == null ? total(dst) : BigInt(reported);
+  }
+  const lock = staking.find(o => o.metadata?.lock_heights)?.metadata;
+  const stake = staking.length ? { amount: total(staking.filter(o => o.amount.value > 0)), lock: lock?.lock_heights, weight: lock?.coefficient } : null;
+  const feeOp = ops.find(o => o.type === "FEE"), rew = ops.find(o => o.type === "REWARD");
+  return {
+    hash: tx.transaction_identifier.hash, src, dst, stake, unstake: !!unstake, rew, feeTo: feeOp?.account.address,
+    sent: stake ? stake.amount : sent,
+    fee: feeOp ? feeOp.amount.value : tx.metadata?.fee_total ?? null,
+    status: ops[0]?.status, meta: src?.metadata || {},
+  };
+}
+const memoOf = o => String(o.metadata?.memo || "").replace(/\0/g, "").trim();
+const what = t => t.stake ? `<span class="tag acc">stake</span>` : t.unstake ? `<span class="tag">unstake</span>` : "";
+/* Early v3.0 records carry the time the node re-read them, long after they were mined. */
+const recordTime = row => row.timestamp && !(row.block_identifier?.index < POS_START && row.timestamp > POS_START_MS) ? row.timestamp : null;
+/* The node also returns records from blocks that lost a fork. Prefer the confirmed one. */
+const isConfirmed = row => (row.operations || [])[0]?.status === "SUCCESS";
 
 /* ---------- state + live updates ---------- */
-const state = { head: 0, headTs: 0, recent: [], mempool: [] };
+const state = { head: 0, genesis: "", recent: [] };
 const subs = new Set();
+let polling = false;
 async function poll() {
+  if (polling) return polling;
+  return polling = ask().finally(() => polling = false);
+}
+async function ask() {
   try {
     const s = await rpc("/network/status");
     const h = s.current_block_identifier.index;
     const changed = h !== state.head;
-    state.head = h; state.headTs = s.current_block_timestamp;
+    state.head = h; state.genesis = s.genesis_block_identifier?.hash || "";
     document.getElementById("height").textContent = int(h);
     if (changed) subs.forEach(fn => fn());
-  } catch {}
+  } catch (e) { state.error = e; }
+}
+/* Runs fn on every new block until it returns true or the page is left. */
+function onBlock(signal, fn) {
+  const run = () => { if (fn() === true) subs.delete(run); };
+  subs.add(run); signal.addEventListener("abort", () => subs.delete(run));
 }
 let pollTimer;
-function startPolling() { clearInterval(pollTimer); poll(); pollTimer = setInterval(poll, 10000); }
+function startPolling() { clearInterval(pollTimer); poll(); if (!document.hidden) pollTimer = setInterval(poll, 10000); }
 document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(pollTimer) : startPolling());
 setInterval(() => document.querySelectorAll("[data-ts]").forEach(el => el.textContent = ago(+el.dataset.ts)), 1000);
 
@@ -331,14 +437,11 @@ let ctl = new AbortController();
 const skelRows = (n, cols) => Array.from({ length: n }, () => `<tr>${Array.from({ length: cols }, () => `<td><span class="skel"></span></td>`).join("")}</tr>`).join("");
 
 function blockRow(b, isNew) {
-  const m = b.metadata || {};
-  const haiku = (m.haiku || "").trim().replace(/\s*\n\s*/g, " / ");
+  const n = b.metadata?.tx_count, haiku = (b.metadata?.haiku || "").trim().replace(/\s*\n\s*/g, " / "), k = kindOf(b);
   return `<tr class="${isNew ? "new" : ""}">
-    <td>${blockLink(b.block_identifier.index)}${kind(b)}</td>
+    <td>${blockLink(b.block_identifier.index)}${kind(b)}${n ? `<span class="tag acc">${n} tx</span>` : ""}</td>
     <td class="muted">${ageEl(b.timestamp)}</td>
-    <td class="r num">${m.tx_count ?? "–"}</td>
-    <td class="r num hide-xs">${m.difficulty ?? "–"}</td>
-    <td class="haiku hide-sm" title="${esc(m.haiku || "")}">${esc(haiku)}</td></tr>`;
+    <td class="haiku" title="${esc(b.metadata?.haiku || "")}">${esc(haiku) || (k === "neogenesis" ? "a snapshot of every balance" : "")}</td></tr>`;
 }
 function spark(blocks) {
   const ts = blocks.map(b => b.timestamp).sort((a, b) => a - b);
@@ -348,143 +451,314 @@ function spark(blocks) {
   return `<svg class="spark" width="${d.length * (w + gap)}" height="${H}" aria-hidden="true">${d.map((v, i) => { const h = Math.max(2, v / max * H); return `<rect x="${i * (w + gap)}" y="${H - h}" width="${w}" height="${h}" rx="1" fill="currentColor"/>`; }).join("")}</svg>`;
 }
 
+const txItem = (t, ts, tag = true) => `<li><div>${txLink(t.hash)}<div class="sub">${addrLink(t.src.account.address)} ${t.stake || t.unstake ? (tag ? what(t) : "") : `→ ${t.dst[0] ? addrLink(t.dst[0].account.address) : "?"}${t.dst.length > 1 ? ` +${t.dst.length - 1}` : ""}`}</div></div><div class="r">${t.unstake ? "" : MCM(t.sent)}${ts ? `<div class="sub">${ageEl(ts)} ago</div>` : ""}</div></li>`;
+const panel = (title, items, more = "") => `<div class="sechead"><h2>${title}</h2><small>${more}</small></div><div class="card"><ul class="list">${items}</ul></div>`;
+/* Staking figures and the newest stakes, kept for a minute: several pages show them. */
+const kept = new Map();
+function keep(key, load) {
+  const k = kept.get(key);
+  if (k && Date.now() - k.at < 60000) return k.value;
+  const value = load();
+  kept.set(key, { at: Date.now(), value });
+  value.catch(() => kept.delete(key));
+  return value;
+}
+const stakingStats = () => keep("stats", () => rpc("/stats/staking"));
+const newestStakes = () => keep("stakes", () => rpc("/search/transactions", { type: "STAKE", limit: 25 }));
+
 async function home() {
   document.title = "Mochimo Explorer";
   app.innerHTML = `
     <section class="stats" aria-label="Network">
-      <div class="stat"><label>Block height</label><b class="num" id="s-h">…</b></div>
+      ${stat("Block height", "…", "s-h")}
       <div class="stat"><label>Last block</label><b id="s-last">…</b></div>
       <div class="stat"><label>Avg block time</label><div class="row"><b class="num" id="s-avg">…</b><span id="s-spark"></span></div></div>
-      <div class="stat"><label>Difficulty</label><b class="num" id="s-diff">…</b></div>
-      <div class="stat"><label>Pending txs</label><b class="num" id="s-mp">…</b></div>
+      ${stat("Block reward", "…", "s-rew")}
+      ${stat("Staked", "…", "s-st")}
     </section>
     <div class="cols">
       <section>
         <div class="sechead"><h2>Latest blocks</h2><small>updates live</small></div>
-        <div class="card"><table><thead><tr><th>Block</th><th>Age</th><th class="r">Txs</th><th class="r hide-xs">Diff</th><th class="hide-sm">Haiku</th></tr></thead>
-        <tbody id="blocks">${skelRows(12, 5)}</tbody></table></div>
+        <div class="card"><table><thead><tr><th>Block</th><th>Age</th><th>Haiku</th></tr></thead>
+        <tbody id="blocks">${skelRows(16, 3)}</tbody></table></div>
       </section>
       <div class="stack">
-        <section><div class="sechead"><h2>Pending</h2><small>mempool</small></div><div class="card"><ul class="list" id="mp"><li><span class="skel"></span></li></ul></div></section>
-        <section><div class="sechead"><h2>Latest transfers</h2></div><div class="card"><ul class="list" id="xfers"><li><span class="skel"></span></li></ul></div></section>
+        <section id="mp" hidden></section>
+        <section id="xfers" hidden></section>
+        <section id="stakes">${panel("Latest stakes", `<li><span class="skel"></span></li>`)}</section>
       </div>
     </div>`;
   const signal = ctl.signal;
+  const $ = id => document.getElementById(id);
+  const show = (id, html) => { const el = $(id); if (!el || signal.aborted) return; el.hidden = !html; el.innerHTML = html; };
   if (!state.head) await poll();
+  if (signal.aborted) return;
+  if (!state.head) {
+    failed("Couldn't reach the Mochimo node", state.error || new Error("no answer"));
+    return onBlock(signal, () => { route(); return true; }); // back as soon as the node answers
+  }
 
   const render = (fresh = new Set()) => {
     const bl = state.recent;
-    const tb = document.getElementById("blocks"); if (!tb) return;
-    tb.innerHTML = bl.map(b => blockRow(b, fresh.has(b.block_identifier.index))).join("");
-    const top = bl[0];
-    document.getElementById("s-h").textContent = int(state.head);
-    document.getElementById("s-last").innerHTML = top ? ageEl(top.timestamp) + ' <span class="unit">ago</span>' : "–";
-    const span = bl.length > 1 ? (bl[0].timestamp - bl[bl.length - 1].timestamp) / 1000 / (bl.length - 1) : 0;
-    document.getElementById("s-avg").innerHTML = span ? Math.round(span) + '<span class="unit">s</span>' : "–";
-    document.getElementById("s-spark").innerHTML = spark(bl);
-    document.getElementById("s-diff").textContent = top?.metadata?.difficulty ?? "–";
-    const xs = bl.flatMap(b => (b.transactions || []).map(summarise).filter(t => t.src).map(t => ({ ...t, b }))).slice(0, 8);
-    document.getElementById("xfers").innerHTML = xs.length ? xs.map(t => `<li><div>${txLink(t.hash)}<div class="sub">${addrLink(t.src.account.address)} → ${t.dst[0] ? addrLink(t.dst[0].account.address) : "?"}${t.dst.length > 1 ? ` +${t.dst.length - 1}` : ""}</div></div><div class="r">${mcm(t.sent)}<span class="unit">MCM</span><div class="sub">${ageEl(t.b.timestamp)} ago</div></div></li>`).join("") : `<li class="empty">No transfers in recent blocks</li>`;
+    if (!$("blocks")) return;
+    $("blocks").innerHTML = bl.map(b => blockRow(b, fresh.has(b.block_identifier.index))).join("");
+    $("s-h").textContent = int(state.head);
+    $("s-last").innerHTML = bl[0] ? ageEl(bl[0].timestamp) + ' <span class="unit">ago</span>' : "–";
+    const span = bl.length > 1 ? (bl[0].timestamp - bl[bl.length - 1].timestamp) / 1000 / (bl[0].block_identifier.index - bl[bl.length - 1].block_identifier.index) : 0;
+    $("s-avg").innerHTML = span ? Math.round(span) + '<span class="unit">s</span>' : "–";
+    $("s-spark").innerHTML = spark(bl);
+    const xs = bl.flatMap(b => (b.transactions || []).map(summarise).filter(t => t.src).map(t => txItem(t, b.timestamp))).slice(0, 8);
+    show("xfers", xs.length ? panel("Latest transactions", xs.join("")) : "");
   };
 
+  let retry;
   const loadBlocks = async () => {
     const have = new Set(state.recent.map(b => b.block_identifier.index));
-    const want = []; for (let i = state.head; i > state.head - 16 && i >= 0; i--) if (!have.has(i)) want.push(i);
+    const want = []; for (let i = state.head; i > state.head - 16 && i > 0; i--) if (!have.has(i)) want.push(i);
     const got = (await pool(want, 6, i => getBlock(i, signal))).filter(Boolean);
+    if (signal.aborted) return;
     const fresh = new Set(have.size ? got.map(b => b.block_identifier.index) : []);
-    state.recent = [...got, ...state.recent].sort((a, b) => b.block_identifier.index - a.block_identifier.index).slice(0, 16);
+    const byHeight = new Map([...state.recent, ...got].map(b => [b.block_identifier.index, b]));
+    state.recent = [...byHeight.values()].sort((a, b) => b.block_identifier.index - a.block_identifier.index).slice(0, 16);
     render(fresh);
+    if (!state.recent.length) $("blocks").innerHTML = `<tr><td colspan="3" class="empty">Couldn't load the blocks. Trying again…</td></tr>`;
+    if (got.length < want.length) { clearTimeout(retry); retry = setTimeout(() => !signal.aborted && loadBlocks(), 10000); }
   };
   const loadMempool = async () => {
     try {
       const { transaction_identifiers: ids = [] } = await rpc("/mempool", {}, signal);
-      const txs = (await pool(ids.slice(0, 8), 4, id => rpc("/mempool/transaction", { transaction_identifier: id }, signal))).filter(Boolean).map(r => summarise(r.transaction));
-      const el = document.getElementById("mp"); if (!el) return;
-      document.getElementById("s-mp").textContent = ids.length;
-      el.innerHTML = txs.length ? txs.map(t => `<li><div>${txLink(t.hash)}<div class="sub">${t.src ? addrLink(t.src.account.address) : ""} → ${t.dst[0] ? addrLink(t.dst[0].account.address) : "?"}</div></div><div class="r">${mcm(t.sent)}<span class="unit">MCM</span></div></li>`).join("") : `<li class="empty">Mempool is empty</li>`;
+      const txs = (await pool(ids.slice(0, 8), 4, id => rpc("/mempool/transaction", { transaction_identifier: id }, signal))).filter(Boolean).map(r => summarise(r.transaction)).filter(t => t.src);
+      show("mp", txs.length ? panel("Pending", txs.map(t => txItem(t)).join(""), `${ids.length} in the mempool`) : "");
     } catch {}
   };
-  const refresh = () => Promise.all([loadBlocks(), loadMempool()]);
-  subs.add(refresh); signal.addEventListener("abort", () => subs.delete(refresh));
+  const loadStaking = async () => {
+    try {
+      const st = await stakingStats();
+      if (signal.aborted || !$("s-rew")) return;
+      $("s-rew").innerHTML = (st.stake_set.block_reward.value / 1e9).toFixed(2) + '<span class="unit">MCM</span>';
+      $("s-st").innerHTML = (st.supply.staked.value / 1e15).toFixed(2) + `M<span class="unit">MCM · ${(+st.supply.staked_percent).toFixed(1)}%</span>`;
+    } catch { ["s-rew", "s-st"].forEach(id => $(id)?.textContent === "…" && ($(id).textContent = "–")); }
+  };
+  const loadStakes = async () => {
+    try {
+      const rows = (await newestStakes()).transactions.slice(0, 8);
+      show("stakes", panel("Latest stakes", rows.map(r => txItem(summarise(r), recordTime(r), false)).join(""), `<a href="#/staking">all stakes</a>`));
+    } catch { if ($("stakes")?.querySelector(".skel")) show("stakes", ""); }
+  };
+  const refresh = () => Promise.all([loadBlocks(), loadMempool(), loadStaking(), loadStakes()]);
+  onBlock(signal, () => { refresh(); });
   if (state.recent.length) render();
   refresh();
+}
+
+/* ---------- lists ---------- */
+async function richPage() {
+  const signal = ctl.signal, SIZE = 50;
+  document.title = "Rich list · Mochimo Explorer";
+  app.innerHTML = `<div class="pagehead"><h1>Rich list</h1></div><p class="sub-h">Addresses by spendable balance</p>
+    <section class="stats four">${stat("Total supply", "…", "r-total")}${stat("Spendable", "…", "r-spend")}${stat("Staked", "…", "r-staked")}${stat("Addresses", "…", "r-n")}</section>
+    <div class="card"><table><thead><tr><th class="r">#</th><th>Address</th><th class="r">Spendable <span class="unit">MCM</span></th><th class="r hide-xs">Share of spendable</th></tr></thead>
+    <tbody id="rich">${skelRows(12, 4)}</tbody></table><div class="note" id="rich-note">Loading…</div></div>`;
+  const put = (id, html) => { const el = document.getElementById(id); if (el && !signal.aborted) el.innerHTML = html; };
+  const millions = v => `${(v / 1e15).toFixed(2)}M<span class="unit">MCM</span>`;
+  stakingStats().then(st => { put("r-total", millions(st.supply.total.value)); put("r-staked", millions(st.supply.staked.value)); }).catch(() => { put("r-total", "–"); put("r-staked", "–"); });
+  let offset = 0;
+  const seen = new Set();
+  const load = async () => {
+    // The node's `ascending: true` puts the largest balances first.
+    const r = await rpc("/stats/richlist", { ascending: true, limit: SIZE, offset }, signal);
+    const tb = document.getElementById("rich"); if (signal.aborted || !tb) return;
+    if (!offset) { tb.innerHTML = ""; put("r-spend", millions(r.circulating_supply.value)); put("r-n", int(r.total_accounts)); }
+    const rows = r.accounts || [];
+    tb.insertAdjacentHTML("beforeend", rows.filter(a => !seen.has(a.account_identifier.address)).map(a => {
+      const hex = a.account_identifier.address, share = a.balance.value / r.circulating_supply.value * 100;
+      seen.add(hex);
+      return `<tr><td class="r num faint">${seen.size}</td><td><span class="hide-xs">${addrLink(hex, 10, 6)}</span><span class="only-xs">${addrLink(hex, 5, 4)}</span>${hex === PSEUDO ? `<span class="tag" title="Received the reward of blocks nobody mined">protocol</span>` : ""}</td><td class="r">${mcm(a.balance.value)}</td><td class="r num hide-xs">${share < 0.01 ? "<0.01" : share.toFixed(2)}%</td></tr>`;
+    }).join(""));
+    offset += SIZE;
+    put("rich-note", rows.length === SIZE ? `<button class="btn primary" id="more">Load ${SIZE} more</button>` : `<span class="faint">End of the list.</span>`);
+    if (rows.length === SIZE) document.getElementById("more").onclick = () => { put("rich-note", "Loading…"); load().catch(fail); };
+  };
+  const fail = e => {
+    if (signal.aborted) return;
+    if (!seen.size) { put("rich", ""); put("r-spend", "–"); put("r-n", "–"); }
+    put("rich-note", `Couldn't load the list: ${esc(e.message)} <button class="btn" id="again">Try again</button>`);
+    document.getElementById("again").onclick = () => { put("rich-note", "Loading…"); load().catch(fail); };
+  };
+  load().catch(fail);
+}
+
+async function stakingPage() {
+  const signal = ctl.signal, SIZE = 25;
+  document.title = "Staking · Mochimo Explorer";
+  app.innerHTML = `<div class="pagehead"><h1>Staking</h1></div><p class="sub-h">MCM locked to earn half of each block's reward · <a class="link" href="https://mochimo.org/staking" target="_blank" rel="noreferrer">Mochimo's staking guide ↗</a></p>
+    <div id="st"><section class="stats">${stat("Staked", "…")}${stat("Stakers", "…")}${stat("Block reward", "…")}${stat("Paid to stakers", "…")}${stat("Minimum stake", "…")}</section></div>
+    <div class="sechead"><h2>Latest stakes</h2><small id="stakes-n"></small></div>
+    <div class="card"><table><thead><tr><th>Block</th><th class="hide-xs">Age</th><th>Tx</th><th class="hide-xs">Address</th><th class="r">Staked <span class="unit">MCM</span></th></tr></thead>
+    <tbody id="stakes">${skelRows(8, 5)}</tbody></table><div class="note" id="stakes-note">Loading…</div></div>`;
+  const put = (id, html) => { const el = document.getElementById(id); if (el && !signal.aborted) el.innerHTML = html; };
+  stakingStats().then(st => {
+    const set = st.stake_set, su = st.supply;
+    put("st", `<section class="stats">
+        ${stat("Staked", `${(su.staked.value / 1e15).toFixed(2)}M<span class="unit">MCM · ${(+su.staked_percent).toFixed(1)}%</span>`)}
+        ${stat("Stakers", int(set.count))}
+        ${stat("Block reward", `${(set.block_reward.value / 1e9).toFixed(4)}<span class="unit">MCM</span>`)}
+        ${stat("Paid to stakers", `${(set.paid.value / 1e9).toFixed(4)}<span class="unit">MCM</span>`)}
+        ${stat("Minimum stake", `${whole(st.min_stake.value)}<span class="unit">MCM</span>`)}</section>
+      <div class="sechead"><h2>Lock tiers</h2><small>at block ${int(su.block_index)}</small></div>
+      <div class="card" style="margin-bottom:30px"><table><thead><tr><th>Lock</th><th class="r">Weight</th><th class="r">Stakers</th><th class="r">Staked <span class="unit">MCM</span></th><th class="r hide-xs">Share of rewards</th></tr></thead><tbody>${st.tiers.map(t => `
+        <tr><td>${lockTime(t.lock_heights)} <span class="faint hide-xs">· ${int(t.lock_heights)} blocks</span></td><td class="r num">${t.coefficient}×</td><td class="r num">${int(t.stakers)}</td><td class="r num">${whole(t.staked.value)}</td><td class="r num hide-xs">${(+t.weight_percent).toFixed(1)}%</td></tr>`).join("")}</tbody></table></div>`);
+  }).catch(e => put("st", `<div class="err">Couldn't load the staking figures: ${esc(e.message)}</div>`));
+  let offset = 0;
+  const seen = new Set();
+  const load = async () => {
+    const r = await (offset ? rpc("/search/transactions", { type: "STAKE", limit: SIZE, offset }, signal) : newestStakes());
+    const tb = document.getElementById("stakes"); if (signal.aborted || !tb) return;
+    if (!offset) tb.innerHTML = "";
+    tb.insertAdjacentHTML("beforeend", r.transactions.filter(row => !seen.has(row.transaction_identifier.hash)).map(row => {
+      const s = summarise(row), when = recordTime(row);
+      seen.add(s.hash);
+      return `<tr><td>${blockLink(row.block_identifier.index)}</td><td class="muted hide-xs">${when ? ageEl(when) : "–"}</td><td>${txLink(s.hash)}</td><td class="hide-xs">${addrLink(s.src.account.address, 8, 6)}</td><td class="r">${mcm(s.sent)}</td></tr>`;
+    }).join(""));
+    put("stakes-n", plural(r.total_count, "stake"));
+    offset = r.next_offset;
+    put("stakes-note", offset ? `<button class="btn primary" id="more">Load ${SIZE} more</button>` : `<span class="faint">That is every stake so far.</span>`);
+    if (offset) document.getElementById("more").onclick = () => { put("stakes-note", "Loading…"); load().catch(fail); };
+  };
+  const fail = e => {
+    if (signal.aborted) return;
+    if (!offset) put("stakes", "");
+    put("stakes-note", `Couldn't load the stakes: ${esc(e.message)} <button class="btn" id="again">Try again</button>`);
+    document.getElementById("again").onclick = () => { put("stakes-note", "Loading…"); load().catch(fail); };
+  };
+  load().catch(fail);
 }
 
 async function blockPage(id) {
   const signal = ctl.signal;
   const num = /^\d+$/.test(id) ? +id : null;
+  document.title = `Block ${num !== null ? int(num) : short(id)} · Mochimo Explorer`;
   app.innerHTML = `<div class="crumb"><a href="#/">Blocks</a> /</div><h1>Block ${num !== null ? int(num) : short(id)}</h1><p class="sub-h"><span class="skel" style="width:180px"></span></p>`;
-  let b;
-  try { b = await getBlock(num ?? id, signal); } catch (e) { if (!signal.aborted) notFound("Block not found", id); return; }
+  if (!state.head) await poll();
   if (signal.aborted) return;
-  const i = b.block_identifier.index, m = b.metadata || {};
+  // The node answers block 0 with the newest block, and knows genesis only by its hash.
+  if (num === 0 || (state.genesis && id.toLowerCase() === state.genesis)) return genesisPage();
+  let b;
+  try { b = await getBlock(num ?? id.toLowerCase(), signal); } catch (e) { if (!signal.aborted) blockMissing(id, num, e); return; }
+  if (signal.aborted) return;
+  const i = b.block_identifier.index, m = b.metadata || {}, k = kindOf(b);
   document.title = `Block ${int(i)} · Mochimo Explorer`;
-  const txs = (b.transactions || []).map(summarise);
-  const reward = txs.find(t => t.rew);
-  const transfers = txs.filter(t => t.src);
+  const txs = (b.transactions || []).map(summarise), sends = txs.filter(t => t.src);
+  const count = m.tx_count ?? sends.length;
   app.innerHTML = `
     <div class="crumb"><a href="#/">Blocks</a> /</div>
     <div class="pagehead"><h1>Block <span class="num">${int(i)}</span>${kind(b)}</h1>
-      <div class="nav"><a class="btn" href="#/block/${i - 1}" aria-disabled="${i === 0}" title="Previous (←)">← ${int(i - 1)}</a><a class="btn" href="#/block/${i + 1}" aria-disabled="${i >= state.head}" title="Next (→)">${int(i + 1)} →</a></div></div>
-    <p class="sub-h">${new Date(b.timestamp).toLocaleString()} · ${ageEl(b.timestamp)} ago · ${int(m.tx_count ?? transfers.length)} transaction${m.tx_count === 1 ? "" : "s"}</p>
+      <div class="nav"><a class="btn" href="#/block/${i - 1}" title="Previous (←)">← ${int(i - 1)}</a><a class="btn" id="next" href="#/block/${i + 1}" aria-disabled="${i >= state.head}" title="Next (→)">${int(i + 1)} →</a></div></div>
+    <p class="sub-h">${new Date(b.timestamp).toLocaleString()} · ${ageEl(b.timestamp)} ago${count ? ` · ${plural(count, "transaction")}` : ""}</p>
     <div class="detail">
       <div class="card"><dl class="kv">
+        ${rewardRows(b, k, txs.find(t => t.rew)?.rew)}
         <dt>Hash</dt><dd class="mono">${b.block_identifier.hash} ${copyBtn(b.block_identifier.hash)}</dd>
-        <dt>Parent</dt><dd class="mono">${i > 0 ? `<a href="#/block/${i - 1}">${b.parent_block_identifier.hash}</a>` : "—"}</dd>
-        <dt>Difficulty</dt><dd class="num">${m.difficulty ?? "–"}</dd>
+        <dt>Parent</dt><dd class="mono"><a href="#/block/${i - 1}">${b.parent_block_identifier.hash}</a></dd>
+        ${m.difficulty ? `<dt>Difficulty</dt><dd class="num">${esc(m.difficulty)}</dd>` : ""}
         <dt>Size</dt><dd class="num">${m.block_size != null ? int(m.block_size) + " bytes" : "–"}</dd>
-        <dt>Miner reward</dt><dd>${reward ? `${mcm(reward.rew.amount.value)}<span class="unit">MCM</span> → ${addrLink(reward.rew.account.address, 40)}` : "—"}</dd>
-        <dt>Fee per tx</dt><dd>${m.fee != null ? `${mcm(m.fee)}<span class="unit">MCM</span>` : "–"}</dd>
+        ${m.fee ? `<dt>Minimum fee</dt><dd>${MCM(m.fee)}</dd>` : ""}
         <dt>Merkle root</dt><dd class="mono">${esc(m.root || "–")}</dd>
         <dt>Nonce</dt><dd class="mono faint">${esc(m.nonce || "–")}</dd>
       </dl></div>
-      ${m.haiku && m.haiku.trim() ? `<aside class="card poem"><p>${esc(m.haiku.trim().replace(/\s*\n\s*/g, "\n"))}</p><small>Haiku decoded from this block's proof-of-work nonce.</small></aside>`
-        : `<aside class="card poem"><small>${isPseudo(b) ? "Pseudo-block: no proof-of-work, so no haiku." : i % 256 === 0 ? "Neogenesis block: a ledger snapshot, not a mined block." : "No haiku for this block."}</small></aside>`}
+      ${m.haiku && m.haiku.trim() ? `<aside class="card poem"><p>${esc(m.haiku.trim().replace(/\s*\n\s*/g, "\n"))}</p><small>The haiku in this block's ${k === "pow" ? "proof-of-work " : ""}nonce.</small></aside>`
+        : `<aside class="card poem"><small>${{ neogenesis: "Neogenesis block: a snapshot of every balance.", pseudo: "Nobody mined a block in time, so the network added this one.", placeholder: "The validators did not finish a block in time, so the network added this one." }[k] || "No haiku for this block."}</small></aside>`}
     </div>
-    <div class="sechead"><h2>Transfers</h2><small>${transfers.length}</small></div>
-    <div class="card">${transfers.length ? txTable(transfers) : `<div class="empty">No transfers in this block.</div>`}</div>`;
+    ${sends.length ? `<div class="sechead"><h2>Transactions</h2><small>${sends.length}</small></div><div class="card">${txTable(sends)}</div>` : k === "pow" || k === "pos" ? `<p class="faint">This block holds no transactions.</p>` : ""}`;
+  if (i >= state.head) onBlock(signal, () => state.head > i && (document.getElementById("next").setAttribute("aria-disabled", "false"), true));
+}
+function rewardRows(b, k, rew) {
+  const s = b.metadata?.staking, i = b.block_identifier.index;
+  if (s) return `
+        <dt>Reward</dt><dd>${MCM(s.block_reward)}</dd>
+        <dt>To stakers</dt><dd>${MCM(s.paid)} <span class="faint">${s.stakers ? `· ${plural(s.stakers, "staker")}` : "· nobody was staking"}${s.forfeit > 0 ? `, including ${mcm(s.forfeit)} forfeited by unstaking early` : ""}</span></dd>
+        <dt>To validators</dt><dd>${MCM(s.validator_emission)}</dd>`;
+  if (rew) return `<dt>${k === "pow" ? "Miner reward" : "Reward"}</dt><dd>${MCM(rew.amount.value)} → ${addrLink(rew.account.address, 40)}</dd>`;
+  return `<dt>Reward</dt><dd>${i >= POS_START && i < REWARDS_START && k !== "neogenesis" ? "Not reported by the node" : "None"}</dd>`;
+}
+function genesisPage() {
+  document.title = "Block 0 · Mochimo Explorer";
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">Blocks</a> /</div>
+    <div class="pagehead"><h1>Block <span class="num">0</span><span class="tag acc">genesis</span></h1></div>
+    <p class="sub-h">June 25, 2018</p>
+    <div class="card"><dl class="kv"><dt>Hash</dt><dd class="mono">${esc(state.genesis || "–")} ${state.genesis ? copyBtn(state.genesis) : ""}</dd></dl>
+      <div class="note">The first block of the chain. The public nodes keep its hash, not its contents.</div></div>`;
+}
+function blockMissing(id, num, e) {
+  if (num !== null && state.head && num > state.head) return notFound(`Block ${int(num)} doesn't exist yet`, `The newest block is ${int(state.head)}.`);
+  if (e.code !== 6) return failed("Couldn't load this block", e);
+  if (num === null) return notFound("No block with this hash", id);
+  if (num < FIRST_KEPT) return notFound(`Block ${int(num)} isn't kept here`, `It is part of the chain, but the public nodes keep blocks from ${int(FIRST_KEPT)} (February 2, 2025) on.`, `<a class="btn" href="#/block/${FIRST_KEPT}">Oldest block here</a>`);
+  notFound(`Block ${int(num)} isn't kept here`, "It is part of the chain, but this node has no copy of it.");
 }
 function txTable(ts) {
-  return `<table><thead><tr><th>Tx</th><th>From</th><th></th><th>To</th><th class="r">Amount <span class="unit">MCM</span></th><th class="r hide-sm">Fee</th></tr></thead><tbody>${ts.map(t => `
-    <tr><td>${txLink(t.hash)}</td><td>${addrLink(t.src.account.address)}</td><td class="faint">→</td>
-    <td>${t.dst[0] ? addrLink(t.dst[0].account.address) : "–"}${t.dst.length > 1 ? `<span class="tag">+${t.dst.length - 1}</span>` : ""}</td>
-    <td class="r">${mcm(t.sent)}</td><td class="r hide-sm">${t.fee ? mcm(t.fee.amount.value) : "–"}</td></tr>`).join("")}</tbody></table>`;
+  return `<table><thead><tr><th>Tx</th><th class="hide-xs">From</th><th class="hide-xs"></th><th>To</th><th class="r">Amount <span class="unit">MCM</span></th><th class="r hide-sm">Fee</th></tr></thead><tbody>${ts.map(t => `
+    <tr><td>${txLink(t.hash)}</td><td class="hide-xs">${addrLink(t.src.account.address)}</td><td class="faint hide-xs">→</td>
+    <td>${what(t) || (t.dst[0] ? addrLink(t.dst[0].account.address) : "–")}${t.dst.length > 1 ? `<span class="tag">+${t.dst.length - 1}</span>` : ""}</td>
+    <td class="r">${t.unstake ? "–" : mcm(t.sent)}</td><td class="r hide-sm">${t.fee != null ? mcm(t.fee) : "–"}</td></tr>`).join("")}</tbody></table>`;
 }
 
 async function txPage(hash) {
   const signal = ctl.signal;
   document.title = `Tx ${short(hash)} · Mochimo Explorer`;
   app.innerHTML = `<div class="crumb">Transaction</div><h1 class="mono" style="font-size:16px">${esc(hash)}</h1><p class="sub-h"><span class="skel" style="width:220px"></span></p>`;
-  let tx, blk, pending = false;
+  let tx, blk, when, error;
   try {
-    const r = await rpc("/search/transactions", { transaction_identifier: { hash } }, signal);
-    if (r.transactions?.length) { tx = r.transactions[0].transaction || r.transactions[0]; blk = r.transactions[0].block_identifier; }
-  } catch {}
-  if (!tx) { try { tx = (await rpc("/mempool/transaction", { transaction_identifier: { hash } }, signal)).transaction; pending = true; } catch {} }
+    const rows = (await rpc("/search/transactions", { transaction_identifier: { hash } }, signal)).transactions || [];
+    const row = rows.find(isConfirmed) || rows[0];
+    if (row) { tx = row; blk = row.block_identifier; when = recordTime(row); }
+  } catch (e) { if (e.code !== 3) error = e; }
+  if (!tx) { try { tx = (await rpc("/mempool/transaction", { transaction_identifier: { hash } }, signal)).transaction; } catch (e) { if (e.code !== 3) error = e; } }
   if (signal.aborted) return;
-  if (!tx) return notFound("Transaction not found", hash);
-  const t = summarise(tx);
+  if (!tx) return error ? failed("Couldn't look up this transaction", error) : notFound("Transaction not found", hash);
+  const t = summarise(tx), confirmed = blk && t.status === "SUCCESS";
+  if (blk) {
+    // The block's own copy adds the WOTS+ keys and, for a stake, the lock.
+    const b = await getBlock(blk.index, signal).catch(() => null);
+    if (signal.aborted) return;
+    const full = b?.transactions?.find(x => x.transaction_identifier.hash === t.hash);
+    if (full) { when = b.timestamp; const f = summarise(full); t.meta = f.meta; if (t.stake) t.stake = f.stake; }
+  }
+  if (!state.head) await poll();
+  if (signal.aborted) return;
+  const depth = confirmed && state.head >= blk.index ? state.head - blk.index + 1 : 0;
+  const change = t.meta.change_amount && t.meta.change_amount !== "0" ? t.meta.change_amount : null;
   app.innerHTML = `
-    <div class="crumb">Transaction</div>
+    <div class="crumb">${t.stake ? "Stake" : t.unstake ? "Unstake" : t.rew && !t.src ? "Block reward" : "Transaction"}</div>
     <div class="pagehead"><h1 class="mono" style="font-size:16px;overflow-wrap:anywhere">${esc(hash)} ${copyBtn(hash)}</h1></div>
-    <p class="sub-h">${pending ? `<span class="tag acc" style="margin:0">pending</span> in mempool` : `<span class="tag acc" style="margin:0">${esc((t.status || "").toLowerCase())}</span> in block ${blockLink(blk.index)}`}</p>
-    <div class="detail">
+    <p class="sub-h">${!blk ? `<span class="tag acc" style="margin:0">pending</span> in mempool`
+      : confirmed ? `<span class="tag acc" style="margin:0">confirmed</span> in block ${blockLink(blk.index)}${depth ? ` · ${plural(depth, "confirmation")}` : ""}`
+      : `<span class="tag" style="margin:0">no confirmed record</span> seen at block ${blockLink(blk.index)}`}${when ? ` · ${new Date(when).toLocaleString()}` : ""}</p>
+    <div class="${t.dst.length ? "detail" : ""}">
       <div class="card"><dl class="kv">
-        <dt>From</dt><dd>${t.src ? addrLink(t.src.account.address, 40) : "–"}</dd>
-        <dt>Sent</dt><dd>${mcm(t.sent)}<span class="unit">MCM</span></dd>
-        <dt>Fee</dt><dd>${t.fee ? mcm(t.fee.amount.value) + '<span class="unit">MCM</span>' : "–"}</dd>
-        ${t.meta.change_amount && t.meta.change_amount !== "0" ? `<dt>Change</dt><dd>${mcm(t.meta.change_amount)}<span class="unit">MCM</span></dd>` : ""}
+        ${t.src ? `<dt>From</dt><dd>${addrLink(t.src.account.address, 40)}</dd>` : ""}
+        ${t.stake ? `<dt>Staked</dt><dd>${MCM(t.stake.amount)}</dd>${t.stake.lock ? `<dt>Locked for</dt><dd>about ${lockTime(t.stake.lock)} <span class="faint">· ${int(t.stake.lock)} blocks, weight ${t.stake.weight}×</span></dd>` : ""}`
+          : t.unstake ? `<dt>Released</dt><dd>The whole stake <span class="faint">· the node doesn't report the amount</span></dd>`
+          : t.rew && !t.src ? `<dt>Reward</dt><dd>${MCM(t.rew.amount.value)} → ${addrLink(t.rew.account.address, 40)}</dd>`
+          : `<dt>Sent</dt><dd>${MCM(t.sent)}</dd>`}
+        ${t.fee != null ? `<dt>Fee</dt><dd>${MCM(t.fee)}</dd>` : ""}
+        ${change ? `<dt>Change</dt><dd>${MCM(change)} <span class="faint">· stays with the sender</span></dd>` : ""}
         ${t.meta.from_address_hash ? `<dt>Spent key</dt><dd class="mono faint">${esc(t.meta.from_address_hash)}</dd>` : ""}
         ${t.meta.change_address_hash ? `<dt>Next key</dt><dd class="mono faint">${esc(t.meta.change_address_hash)}</dd>` : ""}
       </dl>${t.meta.change_address_hash ? `<div class="note">WOTS+ keys are single-use. Every spend reveals the current key and moves the account tag to a fresh one, so the tag is the address you share.</div>` : ""}</div>
-      <aside class="card"><div class="sechead" style="padding:12px 14px 0"><h2>Recipients</h2><small>${t.dst.length}</small></div>
-        <ul class="list">${t.dst.map(o => `<li>${addrLink(o.account.address, 10, 6)}<span>${mcm(o.amount.value)}${o.metadata?.memo ? `<div class="sub">${esc(o.metadata.memo)}</div>` : ""}</span></li>`).join("") || `<li class="empty">None</li>`}</ul></aside>
+      ${t.dst.length ? `<aside class="card"><div class="sechead" style="padding:12px 14px 0"><h2>Recipients</h2><small>${t.dst.length}</small></div>
+        <ul class="list">${t.dst.map(o => `<li><div>${addrLink(o.account.address, 6, 4)}${memoOf(o) ? `<div class="sub">${esc(memoOf(o))}</div>` : ""}</div><span>${mcm(o.amount.value)}</span></li>`).join("")}</ul></aside>` : ""}
     </div>`;
+  // Pending: look again with every block until one holds it.
+  if (!blk) onBlock(signal, () => {
+    rpc("/search/transactions", { transaction_identifier: { hash } }, signal).then(r => { if (r.transactions?.length && !signal.aborted) txPage(hash); }).catch(() => {});
+  });
 }
 
 async function addressPage(q) {
   const signal = ctl.signal;
-  const hex = toHexTag(decodeURIComponent(q));
+  const hex = toHexTag(decode(q));
   if (!hex) return notFound("Not a valid Mochimo address", q);
   const t58 = tag58(hex);
   document.title = `${short(t58, 6, 4)} · Mochimo Explorer`;
@@ -492,64 +766,86 @@ async function addressPage(q) {
     <div class="crumb">Address</div>
     <div class="pagehead"><h1 class="mono" style="font-size:18px;overflow-wrap:anywhere">${t58} ${copyBtn(t58)}</h1></div>
     <p class="sub-h mono faint">${hex} ${copyBtn(hex)}</p>
-    <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+    <div class="stats two">
       <div class="stat"><label>Balance</label><div class="big" id="bal"><span class="skel" style="width:160px;height:22px"></span></div></div>
       <div class="stat"><label>Transactions</label><div class="big num" id="cnt"><span class="skel" style="width:60px;height:22px"></span></div></div>
     </div>
-    <div class="sechead"><h2>History</h2><small id="hist-meta"></small></div>
-    <div class="card"><table><thead><tr><th>Block</th><th>Tx</th><th class="hide-xs">Counterparty</th><th class="r">Amount <span class="unit">MCM</span></th></tr></thead>
-      <tbody id="hist">${skelRows(6, 4)}</tbody></table>
-      <div class="note" id="hist-note">Searching the node for this address's history… <span id="elapsed" class="num">0</span>s. The public Rosetta node scans rather than indexes, so this can take 20–40 s. An indexer would answer in milliseconds.</div>
+    <div class="sechead"><h2>History</h2></div>
+    <div class="card"><table><thead><tr><th>Block</th><th class="hide-sm">Age</th><th>Tx</th><th class="hide-xs">Counterparty</th><th class="r">Amount <span class="unit">MCM</span></th></tr></thead>
+      <tbody id="hist">${skelRows(6, 5)}</tbody></table>
+      <div class="note" id="hist-note">Loading…</div>
     </div>`;
-  rpc("/account/balance", { account_identifier: { address: hex } }, signal)
-    .then(r => { document.getElementById("bal").innerHTML = mcm(r.balances[0].value) + '<span class="unit">MCM</span>'; })
-    .catch(e => { if (signal.aborted) return; const el = document.getElementById("bal"); if (el) el.innerHTML = e.code === 4 ? `${mcm(0)}<span class="unit">MCM</span><div class="note-inline">Not in the current ledger. Mochimo drops accounts when their balance reaches zero.</div>` : `<span class="faint">–</span>`; });
+  const put = (id, html) => { const el = document.getElementById(id); if (el && !signal.aborted) el.innerHTML = html; };
+  rpc("/account/balance", { account_identifier: { address: hex } }, signal).then(r => {
+    // `balances` is only what can be spent now. Stakes and their rewards are listed apart.
+    const spendable = BigInt(r.balances[0].value), staked = BigInt(r.metadata?.staked || 0), rewards = BigInt(r.metadata?.entitlement || 0), stake = r.metadata?.stake;
+    const parts = staked || rewards ? `<div class="note-inline">${[["Spendable", spendable], ["Staked", staked], ["Staking rewards", rewards]].map(([k, v]) => `<span class="nowrap">${k} ${mcm(v)}</span>`).join(" · ")}${stake?.locked && stake.expiry ? `<br>Locked until block ${int(stake.expiry)}${stake.est_unlock_time ? `, about ${new Date(stake.est_unlock_time).toLocaleDateString()}` : ""}` : ""}</div>` : "";
+    put("bal", MCM(spendable + staked + rewards) + parts);
+  }).catch(e => put("bal", e.code === 4 ? `${MCM(0)}<div class="note-inline">Not in the current ledger. Mochimo drops accounts when their balance reaches zero.</div>` : `<span class="faint">–</span><div class="note-inline">Couldn't load the balance.</div>`));
 
-  const t0 = Date.now();
-  const tick = setInterval(() => { const el = document.getElementById("elapsed"); el ? el.textContent = Math.round((Date.now() - t0) / 1000) : clearInterval(tick); }, 500);
-  signal.addEventListener("abort", () => clearInterval(tick));
   let offset = 0;
-  const seen = new Set(); // the node occasionally returns the same tx twice
+  const seen = new Map(); // hash -> whether the row shown is the confirmed record
+  const histRow = row => {
+    const s = summarise(row), out = s.src?.account.address === hex, when = recordTime(row);
+    const self = out && s.dst.length && s.dst.every(o => o.account.address === hex);
+    const got = s.dst.filter(o => o.account.address === hex).reduce((a, o) => a + BigInt(o.amount.value), 0n);
+    const miner = !out && !got && s.feeTo === hex; // mined the block and only collected the fee
+    const amount = miner ? mcm(s.fee, true) : s.rew && !s.src ? mcm(s.rew.amount.value, true) : s.stake || self ? mcm(s.sent) : s.unstake ? "–" : out ? mcm(-s.sent, true) : mcm(got, true);
+    const cp = out ? s.dst.find(o => o.account.address !== hex)?.account.address : s.src?.account.address;
+    const label = miner ? `<span class="tag">fee</span>` : what(s) || (s.rew && !s.src ? `<span class="tag">block reward</span>` : self ? `<span class="faint">itself</span>` : cp ? addrLink(cp) + (out && s.dst.length > 1 ? `<span class="tag">+${s.dst.length - 1}</span>` : "") : "–");
+    return `<tr id="tx-${s.hash}"><td>${blockLink(row.block_identifier.index)}</td><td class="muted hide-sm">${when ? ageEl(when) : "–"}</td><td>${txLink(s.hash)}${isConfirmed(row) ? "" : `<span class="tag" title="The node only has it in a block it did not keep">no confirmed record</span>`}</td><td class="hide-xs cp">${label}</td><td class="r">${amount}</td></tr>`;
+  };
   const loadPage = async () => {
     const r = await rpc("/search/transactions", { account_identifier: { address: hex }, limit: 25, offset }, signal);
-    clearInterval(tick);
-    if (signal.aborted) return;
-    const tb = document.getElementById("hist"); if (!tb) return;
+    const tb = document.getElementById("hist"); if (signal.aborted || !tb) return;
     if (offset === 0) tb.innerHTML = "";
-    document.getElementById("cnt").textContent = int(r.total_count ?? r.transactions.length);
-    const rows = r.transactions.filter(row => { const k = row.block_identifier.index + (row.transaction_identifier || row.transaction?.transaction_identifier).hash; return !seen.has(k) && seen.add(k); });
-    tb.insertAdjacentHTML("beforeend", rows.map(row => {
-      const tx = row.transaction || row, s = summarise(tx);
-      let net = 0n; for (const o of tx.operations) if (o.account?.address === hex && o.type !== "FEE") net += BigInt(o.amount.value);
-      const cp = net < 0n ? s.dst.find(o => o.account.address !== hex)?.account.address : s.src?.account.address;
-      const label = s.rew && !s.src ? `<span class="tag" style="margin:0">block reward</span>` : cp ? addrLink(cp) : "–";
-      return `<tr><td>${blockLink(row.block_identifier.index)}</td><td>${txLink(s.hash)}</td><td class="hide-xs">${label}</td><td class="r">${mcm(net, true)}</td></tr>`;
-    }).join("") || `<tr><td colspan="4" class="empty">No transactions found.</td></tr>`);
+    for (const row of r.transactions || []) {
+      const h = row.transaction_identifier.hash, ok = isConfirmed(row);
+      if (!seen.has(h)) tb.insertAdjacentHTML("beforeend", histRow(row));
+      else if (ok && !seen.get(h)) document.getElementById(`tx-${h}`).outerHTML = histRow(row);
+      else continue;
+      seen.set(h, ok);
+    }
+    if (!seen.size) tb.innerHTML = `<tr><td colspan="5" class="empty">No transactions found.</td></tr>`;
     offset = r.next_offset;
-    const note = document.getElementById("hist-note");
-    note.innerHTML = offset ? `<button class="btn primary" id="more">Load 25 more</button>` : `<span class="faint">End of history.</span>`;
-    if (offset) document.getElementById("more").onclick = () => { note.innerHTML = `Loading… (the node is slow for this query)`; loadPage().catch(fail); };
+    // The node's total counts replaced records too, so it is exact only once everything is loaded.
+    put("cnt", offset ? `≈ ${int(r.total_count ?? seen.size)}` : int(seen.size));
+    put("hist-note", offset ? `<button class="btn primary" id="more">Load 25 more</button>` : `<span class="faint">End of the node's history, which starts at block ${int(FIRST_KEPT)}.</span>`);
+    if (offset) document.getElementById("more").onclick = () => { put("hist-note", "Loading…"); loadPage().catch(fail); };
   };
-  const fail = e => { if (signal.aborted) return; const n = document.getElementById("hist-note"); if (n) n.textContent = "Couldn't load history: " + e.message; const tb = document.getElementById("hist"); if (tb && !offset) tb.innerHTML = ""; };
+  const fail = e => {
+    if (signal.aborted) return;
+    if (!seen.size) { put("hist", ""); put("cnt", `<span class="faint">–</span>`); }
+    put("hist-note", `Couldn't load the history: ${esc(e.message)} <button class="btn" id="again">Try again</button>`);
+    document.getElementById("again").onclick = () => { put("hist-note", "Loading…"); loadPage().catch(fail); };
+  };
   loadPage().catch(fail);
 }
 
+const decode = q => { try { return decodeURIComponent(q); } catch { return q; } };
 async function searchPage(q) {
-  q = decodeURIComponent(q).trim().replace(/,/g, "");
+  const go = h => location.replace(h); // so that Back does not search again
+  q = decode(q).trim().replace(/,/g, "");
   app.innerHTML = `<p class="muted">Searching…</p>`;
   if (/^\d+$/.test(q)) return go(`#/block/${q}`);
   const tag = toHexTag(q); if (tag) return go(`#/address/${tag58(tag)}`);
   if (/^(0x)?[0-9a-f]{64}$/i.test(q)) {
     const h = "0x" + q.replace(/^0x/i, "").toLowerCase();
     const signal = ctl.signal;
+    if (h === state.genesis) return go("#/block/0");
     try { const b = await getBlock(h, signal); if (!signal.aborted) go(`#/block/${b.block_identifier.index}`); return; } catch {}
     if (!signal.aborted) go(`#/tx/${h}`);
     return;
   }
   notFound("Nothing matches that search", q);
 }
-function notFound(title, what) {
-  app.innerHTML = `<div class="err"><b>${esc(title)}</b><span class="mono">${esc(what)}</span><p><a class="btn" href="#/">← Latest blocks</a></p></div>`;
+function notFound(title, detail, action = `<a class="btn" href="#/">← Latest blocks</a>`) {
+  document.title = `${title} · Mochimo Explorer`;
+  app.innerHTML = `<div class="err"><b>${esc(title)}</b><span class="${/\s/.test(detail) ? "" : "mono"}">${esc(detail)}</span><p>${action}</p></div>`;
+}
+function failed(title, e) {
+  notFound(title, `The node didn't answer: ${e.message}.`, `<button class="btn" id="retry">Try again</button>`);
+  document.getElementById("retry").onclick = route;
 }
 
 /* ---------- router ---------- */
@@ -559,12 +855,15 @@ const routes = [
   [/^#\/tx\/(0x[0-9a-f]{64})$/i, txPage],
   [/^#\/address\/([^/]+)$/, addressPage],
   [/^#\/search\/(.+)$/, searchPage],
+  [/^#\/richlist$/, richPage],
+  [/^#\/staking$/, stakingPage],
 ];
 function go(h) { location.hash === h ? route() : (location.hash = h); }
 function route() {
   ctl.abort(); ctl = new AbortController();
   window.scrollTo(0, 0);
   const h = location.hash || "#/";
+  document.querySelectorAll(".links a").forEach(a => a.getAttribute("href") === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   for (const [re, fn] of routes) { const m = h.match(re); if (m) return fn(m[1]); }
   notFound("Page not found", h);
 }
@@ -577,7 +876,7 @@ addEventListener("keydown", e => {
   const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   if (e.key === "/" && !typing) { e.preventDefault(); q.focus(); }
   if (e.key === "Escape" && typing) q.blur();
-  if (!typing && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+  if (!typing && !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
     const m = location.hash.match(/^#\/block\/(\d+)$/);
     if (m) { const n = +m[1] + (e.key === "ArrowLeft" ? -1 : 1); if (n >= 0 && n <= state.head) go(`#/block/${n}`); }
   }
