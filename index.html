@@ -437,9 +437,9 @@ let ctl = new AbortController();
 const skelRows = (n, cols) => Array.from({ length: n }, () => `<tr>${Array.from({ length: cols }, () => `<td><span class="skel"></span></td>`).join("")}</tr>`).join("");
 
 function blockRow(b, isNew) {
-  const n = b.metadata?.tx_count, haiku = (b.metadata?.haiku || "").trim().replace(/\s*\n\s*/g, " / "), k = kindOf(b);
+  const haiku = (b.metadata?.haiku || "").trim().replace(/\s*\n\s*/g, " / "), k = kindOf(b);
   return `<tr class="${isNew ? "new" : ""}">
-    <td>${blockLink(b.block_identifier.index)}${kind(b)}${n ? `<span class="tag acc">${n} tx</span>` : ""}</td>
+    <td>${blockLink(b.block_identifier.index)}${kind(b)}</td>
     <td class="muted">${ageEl(b.timestamp)}</td>
     <td class="haiku" title="${esc(b.metadata?.haiku || "")}">${esc(haiku) || (k === "neogenesis" ? "a snapshot of every balance" : "")}</td></tr>`;
 }
@@ -484,7 +484,6 @@ async function home() {
       </section>
       <div class="stack">
         <section id="mp" hidden></section>
-        <section id="xfers" hidden></section>
         <section id="stakes">${panel("Latest stakes", `<li><span class="skel"></span></li>`)}</section>
       </div>
     </div>`;
@@ -507,8 +506,6 @@ async function home() {
     const span = bl.length > 1 ? (bl[0].timestamp - bl[bl.length - 1].timestamp) / 1000 / (bl[0].block_identifier.index - bl[bl.length - 1].block_identifier.index) : 0;
     $("s-avg").innerHTML = span ? Math.round(span) + '<span class="unit">s</span>' : "–";
     $("s-spark").innerHTML = spark(bl);
-    const xs = bl.flatMap(b => (b.transactions || []).map(summarise).filter(t => t.src).map(t => txItem(t, b.timestamp))).slice(0, 8);
-    show("xfers", xs.length ? panel("Latest transactions", xs.join("")) : "");
   };
 
   let retry;
@@ -528,7 +525,7 @@ async function home() {
     try {
       const { transaction_identifiers: ids = [] } = await rpc("/mempool", {}, signal);
       const txs = (await pool(ids.slice(0, 8), 4, id => rpc("/mempool/transaction", { transaction_identifier: id }, signal))).filter(Boolean).map(r => summarise(r.transaction)).filter(t => t.src);
-      show("mp", txs.length ? panel("Pending", txs.map(t => txItem(t)).join(""), `${ids.length} in the mempool`) : "");
+      show("mp", txs.length ? panel("Pending", txs.map(t => txItem(t)).join("")) : "");
     } catch {}
   };
   const loadStaking = async () => {
@@ -649,12 +646,11 @@ async function blockPage(id) {
   const i = b.block_identifier.index, m = b.metadata || {}, k = kindOf(b);
   document.title = `Block ${int(i)} · Mochimo Explorer`;
   const txs = (b.transactions || []).map(summarise), sends = txs.filter(t => t.src);
-  const count = m.tx_count ?? sends.length;
   app.innerHTML = `
     <div class="crumb"><a href="#/">Blocks</a> /</div>
     <div class="pagehead"><h1>Block <span class="num">${int(i)}</span>${kind(b)}</h1>
       <div class="nav"><a class="btn" href="#/block/${i - 1}" title="Previous (←)">← ${int(i - 1)}</a><a class="btn" id="next" href="#/block/${i + 1}" aria-disabled="${i >= state.head}" title="Next (→)">${int(i + 1)} →</a></div></div>
-    <p class="sub-h">${new Date(b.timestamp).toLocaleString()} · ${ageEl(b.timestamp)} ago${count ? ` · ${plural(count, "transaction")}` : ""}</p>
+    <p class="sub-h">${new Date(b.timestamp).toLocaleString()} · ${ageEl(b.timestamp)} ago</p>
     <div class="detail">
       <div class="card"><dl class="kv">
         ${rewardRows(b, k, txs.find(t => t.rew)?.rew)}
@@ -669,7 +665,7 @@ async function blockPage(id) {
       ${m.haiku && m.haiku.trim() ? `<aside class="card poem"><p>${esc(m.haiku.trim().replace(/\s*\n\s*/g, "\n"))}</p><small>The haiku in this block's ${k === "pow" ? "proof-of-work " : ""}nonce.</small></aside>`
         : `<aside class="card poem"><small>${{ neogenesis: "Neogenesis block: a snapshot of every balance.", pseudo: "Nobody mined a block in time, so the network added this one.", placeholder: "The validators did not finish a block in time, so the network added this one." }[k] || "No haiku for this block."}</small></aside>`}
     </div>
-    ${sends.length ? `<div class="sechead"><h2>Transactions</h2><small>${sends.length}</small></div><div class="card">${txTable(sends)}</div>` : k === "pow" || k === "pos" ? `<p class="faint">This block holds no transactions.</p>` : ""}`;
+    ${sends.length ? `<div class="sechead"><h2>Transactions</h2></div><div class="card">${txTable(sends)}</div>` : k === "pow" || k === "pos" ? `<p class="faint">This block holds no transactions.</p>` : ""}`;
   if (i >= state.head) onBlock(signal, () => state.head > i && (document.getElementById("next").setAttribute("aria-disabled", "false"), true));
 }
 function rewardRows(b, k, rew) {
